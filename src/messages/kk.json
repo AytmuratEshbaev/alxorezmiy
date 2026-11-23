@@ -336,6 +336,8 @@
     "nav_certificates": "Sertifikatlar",
     "empty_title": "Sertifikatlar jaqın arada",
     "empty_text": "Oqıwshılarımızdıń sertifikat nátiyjeleri jaqın arada usı jerde járiyalanadı.",
+    "class_label": "{cls}-klass",
+    "graduate": "Pitkeriwshi",
     "types": {
       "milliy": "Milliy sertifikat",
       "ielts": "IELTS",

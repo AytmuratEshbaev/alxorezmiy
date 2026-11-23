@@ -336,6 +336,8 @@
     "nav_certificates": "Certificates",
     "empty_title": "Certificates coming soon",
     "empty_text": "Our students' certificate results will be published here soon.",
+    "class_label": "Grade {cls}",
+    "graduate": "Graduate",
     "types": {
       "milliy": "National certificate",
       "ielts": "IELTS",
