@@ -114,7 +114,7 @@ export const getTeachers = cache(async (): Promise<Teacher[]> => {
 export const getCertificates = cache(async (): Promise<CertificateItem[]> => {
   return all<CertificateItem>(
     'certificates',
-    `SELECT id, student, type, subject, score, year FROM certificates ORDER BY year DESC, student COLLATE NOCASE ASC`
+    `SELECT id, student, type, subject, score, year, issuedAt FROM certificates ORDER BY year DESC, issuedAt DESC, student COLLATE NOCASE ASC`
   );
 });
 

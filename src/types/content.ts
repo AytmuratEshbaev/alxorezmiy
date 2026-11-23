@@ -57,6 +57,7 @@ export interface CertificateItem {
   subject: string;
   score: string;
   year: number;
+  issuedAt: string;
 }
 
 export interface OlympiadResult {

@@ -16,6 +16,13 @@ const KNOWN_SUBJECTS = new Set([
   'physics',
 ]);
 
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function formatIssuedAt(val: string): string {
+  const [y, m, d] = val.split('-');
+  return `${d}.${m}.${y}`;
+}
+
 export default function CertificatesSection({ items }: { items: CertificateItem[] }) {
   const t = useTranslations('certificates');
 
@@ -91,7 +98,11 @@ export default function CertificatesSection({ items }: { items: CertificateItem[
                       {item.score ? (
                         <span className="cert-badge">{item.score}</span>
                       ) : null}
-                      {item.year ? (
+                      {item.issuedAt && DATE_RE.test(item.issuedAt) ? (
+                        <time className="cert-year" dateTime={item.issuedAt}>
+                          {formatIssuedAt(item.issuedAt)}
+                        </time>
+                      ) : item.year ? (
                         <span className="cert-year">{item.year}</span>
                       ) : null}
                     </div>
