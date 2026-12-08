@@ -1,0 +1,4 @@
+root engines: {'node': '>=20'}
+>=22.0.0 3 [('@cloudflare/kv-asset-handler', '0.5.0', 'prod'), ('miniflare', '5.20261023.0-beta', 'prod'), ('wrangler', '4.153.0', 'prod')]
+count of packages requiring node>=22: 3
+count requiring node>=20.x min spec: 71

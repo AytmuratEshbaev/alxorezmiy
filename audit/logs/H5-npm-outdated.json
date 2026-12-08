@@ -1,0 +1,32 @@
+{
+  "@ducanh2912/next-pwa": {
+    "wanted": "10.2.9",
+    "latest": "10.2.9",
+    "dependent": "alxorezmiy"
+  },
+  "@opennextjs/cloudflare": {
+    "wanted": "1.20.20",
+    "latest": "1.20.20",
+    "dependent": "alxorezmiy"
+  },
+  "next": {
+    "wanted": "15.5.29",
+    "latest": "16.5.1",
+    "dependent": "alxorezmiy"
+  },
+  "next-intl": {
+    "wanted": "4.14.9",
+    "latest": "4.16.4",
+    "dependent": "alxorezmiy"
+  },
+  "react": {
+    "wanted": "18.3.1",
+    "latest": "19.3.1",
+    "dependent": "alxorezmiy"
+  },
+  "react-dom": {
+    "wanted": "18.3.1",
+    "latest": "19.3.1",
+    "dependent": "alxorezmiy"
+  }
+}

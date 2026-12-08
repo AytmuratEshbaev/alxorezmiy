@@ -1,0 +1,17 @@
+alxorezmiy-school@3.0.0 /home/user/alxorezmiy
++-- @cloudflare/workers-types@5.20261026.1
++-- @ducanh2912/next-pwa@10.2.9
++-- @opennextjs/cloudflare@1.20.13
++-- @types/node@22.19.19
++-- @types/react-dom@18.3.7
++-- @types/react@18.3.28
++-- eslint-config-next@15.5.28
++-- eslint@8.57.1
++-- next-intl@4.14.9
++-- next@15.5.28 overridden
++-- prettier@3.8.3
++-- react-dom@18.3.1
++-- react@18.3.1
++-- typescript@5.9.3
+`-- wrangler@4.153.0
+

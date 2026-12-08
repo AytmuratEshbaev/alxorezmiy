@@ -1,0 +1,6 @@
+miniflare 5.20261023.0-beta local D1
+first requests (no purge): rows_written per statement = [[0,0,4],[0,0,4]]
+phase1 200 req (no expired rows): rows_written total=800 avg=4.00/req, rows_read avg=1.00/req
+phase2 steady state 1000 req (purge active): rows_written total=4899 avg=4.90/req, rows_read avg=2.80/req
+=> requests to reach 100,000 rows written/day (D1 Free daily limit, per Cloudflare docs) ~ 20412
+=> LOGIN_LIMITER 5/60s per IP per PoP = 7,200 req/day/IP => IPv4 addresses needed ~ 2.84

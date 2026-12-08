@@ -1,0 +1,115 @@
+
+> alxorezmiy-school@3.0.0 test:auth
+> node --test scripts/test-auth.cjs
+
+TAP version 13
+# (node:9320) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fresh migrations create usable Telegram auth tables
+ok 1 - fresh migrations create usable Telegram auth tables
+  ---
+  duration_ms: 9.05578
+  type: 'test'
+  ...
+# Subtest: upgrade revokes old password sessions and preserves school content
+ok 2 - upgrade revokes old password sessions and preserves school content
+  ---
+  duration_ms: 1.789364
+  type: 'test'
+  ...
+# Subtest: login requires both the browser secret and the right Telegram account/code
+ok 3 - login requires both the browser secret and the right Telegram account/code
+  ---
+  duration_ms: 194.125394
+  type: 'test'
+  ...
+# Subtest: wrong code, explicit denial, expiry and non-admin cannot create sessions
+ok 4 - wrong code, explicit denial, expiry and non-admin cannot create sessions
+  ---
+  duration_ms: 265.141205
+  type: 'test'
+  ...
+# Subtest: an old tab cannot poll or clear a newer login request
+ok 5 - an old tab cannot poll or clear a newer login request
+  ---
+  duration_ms: 35.788377
+  type: 'test'
+  ...
+# Subtest: a non-admin cannot deny a request already bound to an admin
+ok 6 - a non-admin cannot deny a request already bound to an admin
+  ---
+  duration_ms: 31.3848
+  type: 'test'
+  ...
+# Subtest: cancel removes only the request belonging to this browser and ID
+ok 7 - cancel removes only the request belonging to this browser and ID
+  ---
+  duration_ms: 38.352341
+  type: 'test'
+  ...
+# [telegram] update failed: Telegram unavailable
+# Subtest: reauth updates only its original live session
+ok 8 - reauth updates only its original live session
+  ---
+  duration_ms: 147.454476
+  type: 'test'
+  ...
+# Subtest: webhook rejects forged requests and retries temporary processing failures
+ok 9 - webhook rejects forged requests and retries temporary processing failures
+  ---
+  duration_ms: 83.94503
+  type: 'test'
+  ...
+# [login] TELEGRAM_BOT_TOKEN o'rnatilmagan
+# Subtest: login routes enforce same-origin and browser-bound request IDs
+ok 10 - login routes enforce same-origin and browser-bound request IDs
+  ---
+  duration_ms: 59.4235
+  type: 'test'
+  ...
+# Subtest: approved request can be consumed only once under parallel polls
+ok 11 - approved request can be consumed only once under parallel polls
+  ---
+  duration_ms: 37.477707
+  type: 'test'
+  ...
+# Subtest: reauth endpoint and admin mutations require a valid, recently verified session
+ok 12 - reauth endpoint and admin mutations require a valid, recently verified session
+  ---
+  duration_ms: 59.72771
+  type: 'test'
+  ...
+# Subtest: Telegram transport derives the webhook secret and caches bot username
+ok 13 - Telegram transport derives the webhook secret and caches bot username
+  ---
+  duration_ms: 14.032608
+  type: 'test'
+  ...
+# Subtest: API refreshes the cookie after a Server Component renewed the database session
+ok 14 - API refreshes the cookie after a Server Component renewed the database session
+  ---
+  duration_ms: 32.194721
+  type: 'test'
+  ...
+# Subtest: logout and session revocation immediately remove panel access
+ok 15 - logout and session revocation immediately remove panel access
+  ---
+  duration_ms: 27.277338
+  type: 'test'
+  ...
+# Subtest: bot setup and read-only diagnostics use the configured HTTPS webhook
+ok 16 - bot setup and read-only diagnostics use the configured HTTPS webhook
+  ---
+  duration_ms: 5.815063
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1272.939778
+exit 0 duration 1s

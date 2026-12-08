@@ -1,0 +1,6 @@
+T        : cache_version = 120
+T+10min  : cache_version = 121 (edge entries now stored under v121 WITHOUT the news item)
+restored : cache_version = 120
+restored : rogue admin rows = 1 , rogue sessions = 1
+restored : application received after T = 0
+next save: cache_version = 121 -> same key prefix /__cache/v121/ as the pre-restore entries (TTL 1800 s) => stale HITs

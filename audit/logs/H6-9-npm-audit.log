@@ -1,0 +1,87 @@
+# npm audit report
+
+cross-spawn  7.0.0 - 7.1.0
+Severity: critical
+cross-spawn: Command injection on Windows when spawning batch files - https://github.com/advisories/GHSA-ghv9-86vm-4v8m
+cross-spawn: Argument injection on Windows via backslashes before a double quote - https://github.com/advisories/GHSA-m6qr-m48x-3xhh
+cross-spawn: Command injection on Windows when the command is not a plain program name or path - https://github.com/advisories/GHSA-w3gc-668g-rf8f
+fix available via `npm audit fix`
+node_modules/cross-spawn
+
+glob  <=14.0.5
+Severity: moderate
+Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal - https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
+Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern` - https://github.com/advisories/GHSA-qxr8-q827-836c
+Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces - https://github.com/advisories/GHSA-c6wh-w8c3-cv3g
+Depends on vulnerable versions of minimatch
+No fix available
+node_modules/@node-minify/core/node_modules/glob
+node_modules/@opennextjs/cloudflare/node_modules/glob
+node_modules/glob
+  @node-minify/core  8.0.6 || 9.0.1 - 9.0.2
+  Depends on vulnerable versions of glob
+  node_modules/@node-minify/core
+    @opennextjs/aws  *
+    Depends on vulnerable versions of @node-minify/core
+    Depends on vulnerable versions of @node-minify/terser
+    node_modules/@opennextjs/aws
+      @opennextjs/cloudflare  0.3.0 - 1.20.16
+      Depends on vulnerable versions of @opennextjs/aws
+      node_modules/@opennextjs/cloudflare
+  workbox-build  *
+  Depends on vulnerable versions of glob
+  node_modules/workbox-build
+  node_modules/workbox-webpack-plugin/node_modules/workbox-build
+    @ducanh2912/next-pwa  *
+    Depends on vulnerable versions of workbox-build
+    Depends on vulnerable versions of workbox-webpack-plugin
+    node_modules/@ducanh2912/next-pwa
+    workbox-webpack-plugin  *
+    Depends on vulnerable versions of workbox-build
+    node_modules/workbox-webpack-plugin
+
+minimatch  7.0.0 - 11.0.7
+Severity: moderate
+minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+No fix available
+node_modules/@node-minify/core/node_modules/minimatch
+node_modules/@opennextjs/cloudflare/node_modules/minimatch
+
+next  <=15.5.28
+Severity: moderate
+Next.js: SVG rejection bypass in the image optimization - https://github.com/advisories/GHSA-7qx7-33qx-rqx2
+Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes - https://github.com/advisories/GHSA-f3mh-rxg3-f5g2
+Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses - https://github.com/advisories/GHSA-pc58-hwjq-p385
+fix available via `npm audit fix`
+node_modules/next
+
+terser  5.0.0 - 5.51.2
+Severity: moderate
+Terser: Input sourcemap sourcesContent leaks, revealing input source code - https://github.com/advisories/GHSA-6jpm-p5cq-9q44
+fix available via `npm audit fix`
+node_modules/@node-minify/terser/node_modules/terser
+node_modules/terser
+  @node-minify/terser  6.1.0 - 11.0.0
+  Depends on vulnerable versions of terser
+  node_modules/@node-minify/terser
+
+ws  8.0.0 - 8.22.2
+Severity: high
+ws: Memory exhaustion DoS via unbounded automatic pong responses - https://github.com/advisories/GHSA-37g9-w4hg-h9qr
+fix available via `npm audit fix`
+node_modules/ws
+  miniflare  <=0.0.0-fff677e35 || 3.20250204.0 - 5.20261129.0-beta
+  Depends on vulnerable versions of ws
+  node_modules/miniflare
+    wrangler  <=0.0.0-kickoff-demo || 3.108.0 - 4.170.0
+    Depends on vulnerable versions of miniflare
+    node_modules/wrangler
+
+15 vulnerabilities (11 moderate, 3 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+Some issues need review, and may require choosing
+a different dependency.

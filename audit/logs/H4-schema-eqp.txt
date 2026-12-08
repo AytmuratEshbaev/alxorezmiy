@@ -1,0 +1,336 @@
+sqlite_version 3.53.1
+
+======== apply 0001 (transaction) ========
+0001 applied; seeded admins/sessions/news/applications
+
+======== apply 0002 on a DB with 0001 data (transaction) ========
+admins rows after 0002 = 0
+sessions rows after 0002 = 0
+news rows after 0002 = 1
+applications rows after 0002 = 1
+foreign_key_check = []
+
+======== re-run 0002 (idempotency) ========
+re-run FAILS: duplicate column name: verifiedAt
+
+======== final schema (sqlite_master) ========
+-- table admins
+CREATE TABLE admins (
+  id          TEXT PRIMARY KEY,
+  telegram_id TEXT NOT NULL UNIQUE, -- Telegram foydalanuvchi ID (52 bitgacha son, matn sifatida)
+  name        TEXT NOT NULL DEFAULT '',
+  username    TEXT NOT NULL DEFAULT '', -- oxirgi tasdiqlashdagi @username (faqat ko'rsatish uchun)
+  createdAt   TEXT NOT NULL,
+  lastLoginAt TEXT NOT NULL DEFAULT ''
+);
+-- table applications
+CREATE TABLE applications (
+  id          TEXT PRIMARY KEY,
+  studentName TEXT NOT NULL,
+  phone       TEXT NOT NULL,
+  grade       TEXT NOT NULL,
+  message     TEXT NOT NULL DEFAULT '',
+  status      TEXT NOT NULL DEFAULT 'new',
+  read        INTEGER NOT NULL DEFAULT 0,
+  createdAt   TEXT NOT NULL,
+  updatedAt   TEXT NOT NULL
+);
+-- table cache_version
+CREATE TABLE cache_version (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  v  INTEGER NOT NULL
+);
+-- table faq
+CREATE TABLE faq (
+  id          TEXT PRIMARY KEY,
+  category    TEXT NOT NULL DEFAULT 'general',
+  "order"     INTEGER NOT NULL DEFAULT 0,
+  question_uz TEXT NOT NULL DEFAULT '',
+  question_ru TEXT NOT NULL DEFAULT '',
+  question_kk TEXT NOT NULL DEFAULT '',
+  question_en TEXT NOT NULL DEFAULT '',
+  answer_uz   TEXT NOT NULL DEFAULT '',
+  answer_ru   TEXT NOT NULL DEFAULT '',
+  answer_kk   TEXT NOT NULL DEFAULT '',
+  answer_en   TEXT NOT NULL DEFAULT '',
+  createdAt   TEXT NOT NULL,
+  updatedAt   TEXT NOT NULL
+);
+-- table gallery
+CREATE TABLE gallery (
+  id         TEXT PRIMARY KEY,
+  url        TEXT NOT NULL,
+  fileId     TEXT NOT NULL DEFAULT '',
+  category   TEXT NOT NULL DEFAULT 'building',
+  caption_uz TEXT NOT NULL DEFAULT '',
+  caption_ru TEXT NOT NULL DEFAULT '',
+  caption_kk TEXT NOT NULL DEFAULT '',
+  caption_en TEXT NOT NULL DEFAULT '',
+  createdAt  TEXT NOT NULL,
+  updatedAt  TEXT NOT NULL
+);
+-- table login_requests
+CREATE TABLE login_requests (
+  id          TEXT PRIMARY KEY, -- ochiq ID: t.me/<bot>?start=<id> va tugma callback'lari
+  secret_hash TEXT NOT NULL UNIQUE, -- sha256(brauzer cookie'si), hex
+  kind        TEXT NOT NULL, -- 'login' | 'reauth'
+  code        TEXT NOT NULL, -- saytda ko'rsatiladigan raqam; botda shuni tanlash kerak
+  admin_id    TEXT REFERENCES admins(id) ON DELETE CASCADE, -- bot orqali aniqlangan admin
+  session_id  TEXT, -- reauth: qaysi sessiya tasdiqlanadi
+  status      TEXT NOT NULL DEFAULT 'pending', -- pending | approved | denied | not_admin
+  ip          TEXT NOT NULL DEFAULT '',
+  client      TEXT NOT NULL DEFAULT '', -- "Chrome · Windows" (botdagi xabar uchun)
+  createdAt   TEXT NOT NULL,
+  expiresAt   TEXT NOT NULL
+);
+-- table messages
+CREATE TABLE messages (
+  id        TEXT PRIMARY KEY,
+  name      TEXT NOT NULL,
+  email     TEXT NOT NULL,
+  subject   TEXT NOT NULL,
+  message   TEXT NOT NULL,
+  read      INTEGER NOT NULL DEFAULT 0,
+  createdAt TEXT NOT NULL,
+  updatedAt TEXT NOT NULL
+);
+-- table news
+CREATE TABLE news (
+  id          TEXT PRIMARY KEY,
+  category    TEXT NOT NULL DEFAULT 'announcements',
+  status      TEXT NOT NULL DEFAULT 'draft',
+  image       TEXT NOT NULL DEFAULT '',
+  imageId     TEXT NOT NULL DEFAULT '',
+  title_uz    TEXT NOT NULL DEFAULT '',
+  title_ru    TEXT NOT NULL DEFAULT '',
+  title_kk    TEXT NOT NULL DEFAULT '',
+  title_en    TEXT NOT NULL DEFAULT '',
+  content_uz  TEXT NOT NULL DEFAULT '',
+  content_ru  TEXT NOT NULL DEFAULT '',
+  content_kk  TEXT NOT NULL DEFAULT '',
+  content_en  TEXT NOT NULL DEFAULT '',
+  publishedAt TEXT NOT NULL DEFAULT '', -- nashr sanasi; status 'published' bo'lganda server to'ldiradi
+  createdAt   TEXT NOT NULL,
+  updatedAt   TEXT NOT NULL
+);
+-- table olympiad
+CREATE TABLE olympiad (
+  id            TEXT PRIMARY KEY,
+  student       TEXT NOT NULL DEFAULT '',
+  subject       TEXT NOT NULL DEFAULT '',
+  level         TEXT NOT NULL DEFAULT 'respublika',
+  place         INTEGER NOT NULL DEFAULT 1,
+  olympiad_name TEXT NOT NULL DEFAULT '',
+  year          INTEGER NOT NULL DEFAULT 0,
+  createdAt     TEXT NOT NULL,
+  updatedAt     TEXT NOT NULL
+);
+-- table sessions
+CREATE TABLE sessions (
+  id        TEXT PRIMARY KEY, -- sha256(token), hex
+  admin_id  TEXT NOT NULL REFERENCES admins(id) ON DELETE CASCADE,
+  expiresAt TEXT NOT NULL, -- sliding (faollik bilan uzayadi)
+  absoluteExpiresAt TEXT NOT NULL, -- qat'iy chegara: kirishdan 30 kun
+  createdAt TEXT NOT NULL
+, verifiedAt TEXT NOT NULL DEFAULT '');
+-- table settings
+CREATE TABLE settings (
+  id        TEXT PRIMARY KEY,
+  data      TEXT NOT NULL DEFAULT '{}',
+  updatedAt TEXT NOT NULL
+);
+-- table teachers
+CREATE TABLE teachers (
+  id           TEXT PRIMARY KEY,
+  name_uz      TEXT NOT NULL DEFAULT '',
+  name_ru      TEXT NOT NULL DEFAULT '',
+  name_kk      TEXT NOT NULL DEFAULT '',
+  name_en      TEXT NOT NULL DEFAULT '',
+  subject_uz   TEXT NOT NULL DEFAULT '',
+  subject_ru   TEXT NOT NULL DEFAULT '',
+  subject_kk   TEXT NOT NULL DEFAULT '',
+  subject_en   TEXT NOT NULL DEFAULT '',
+  category     TEXT NOT NULL DEFAULT '',
+  experience   INTEGER NOT NULL DEFAULT 0,
+  photo        TEXT NOT NULL DEFAULT '',
+  photoId      TEXT NOT NULL DEFAULT '',
+  achievements TEXT NOT NULL DEFAULT '[]', -- JSON: [{ type, title, year }]
+  "order"      INTEGER NOT NULL DEFAULT 0,
+  createdAt    TEXT NOT NULL,
+  updatedAt    TEXT NOT NULL
+);
+-- index sqlite_autoindex_admins_1 (auto)
+-- index sqlite_autoindex_admins_2 (auto)
+-- index idx_applications_created
+CREATE INDEX idx_applications_created ON applications (createdAt DESC);
+-- index sqlite_autoindex_applications_1 (auto)
+-- index idx_faq_order
+CREATE INDEX idx_faq_order ON faq ("order", createdAt);
+-- index sqlite_autoindex_faq_1 (auto)
+-- index idx_gallery_created
+CREATE INDEX idx_gallery_created ON gallery (createdAt DESC);
+-- index sqlite_autoindex_gallery_1 (auto)
+-- index idx_login_requests_expires
+CREATE INDEX idx_login_requests_expires ON login_requests (expiresAt);
+-- index sqlite_autoindex_login_requests_1 (auto)
+-- index sqlite_autoindex_login_requests_2 (auto)
+-- index idx_messages_created
+CREATE INDEX idx_messages_created ON messages (createdAt DESC);
+-- index sqlite_autoindex_messages_1 (auto)
+-- index idx_news_status_published
+CREATE INDEX idx_news_status_published ON news (status, publishedAt DESC);
+-- index sqlite_autoindex_news_1 (auto)
+-- index idx_olympiad_year_place
+CREATE INDEX idx_olympiad_year_place ON olympiad (year DESC, place ASC);
+-- index sqlite_autoindex_olympiad_1 (auto)
+-- index idx_sessions_admin
+CREATE INDEX idx_sessions_admin ON sessions (admin_id);
+-- index idx_sessions_expires
+CREATE INDEX idx_sessions_expires ON sessions (expiresAt);
+-- index sqlite_autoindex_sessions_1 (auto)
+-- index sqlite_autoindex_settings_1 (auto)
+-- index idx_teachers_order
+CREATE INDEX idx_teachers_order ON teachers ("order", name_uz);
+-- index sqlite_autoindex_teachers_1 (auto)
+
+======== indexes per table ========
+admins -> ['sqlite_autoindex_admins_2(telegram_id) unique=1 origin=u', 'sqlite_autoindex_admins_1(id) unique=1 origin=pk']
+applications -> ['idx_applications_created(createdAt) unique=0 origin=c', 'sqlite_autoindex_applications_1(id) unique=1 origin=pk']
+cache_version -> NONE
+faq -> ['idx_faq_order(order,createdAt) unique=0 origin=c', 'sqlite_autoindex_faq_1(id) unique=1 origin=pk']
+gallery -> ['idx_gallery_created(createdAt) unique=0 origin=c', 'sqlite_autoindex_gallery_1(id) unique=1 origin=pk']
+login_requests -> ['idx_login_requests_expires(expiresAt) unique=0 origin=c', 'sqlite_autoindex_login_requests_2(secret_hash) unique=1 origin=u', 'sqlite_autoindex_login_requests_1(id) unique=1 origin=pk']
+messages -> ['idx_messages_created(createdAt) unique=0 origin=c', 'sqlite_autoindex_messages_1(id) unique=1 origin=pk']
+news -> ['idx_news_status_published(status,publishedAt) unique=0 origin=c', 'sqlite_autoindex_news_1(id) unique=1 origin=pk']
+olympiad -> ['idx_olympiad_year_place(year,place) unique=0 origin=c', 'sqlite_autoindex_olympiad_1(id) unique=1 origin=pk']
+sessions -> ['idx_sessions_expires(expiresAt) unique=0 origin=c', 'idx_sessions_admin(admin_id) unique=0 origin=c', 'sqlite_autoindex_sessions_1(id) unique=1 origin=pk']
+settings -> ['sqlite_autoindex_settings_1(id) unique=1 origin=pk']
+teachers -> ['idx_teachers_order(order,name_uz) unique=0 origin=c', 'sqlite_autoindex_teachers_1(id) unique=1 origin=pk']
+
+======== foreign keys ========
+sessions [(0, 0, 'admins', 'admin_id', 'id', 'NO ACTION', 'CASCADE', 'NONE')]
+login_requests [(0, 0, 'admins', 'admin_id', 'id', 'NO ACTION', 'CASCADE', 'NONE')]
+
+======== FK cascade test ========
+after DELETE admin a1: sessions= 0 login_requests= 0
+orphan session insert rejected: FOREIGN KEY constraint failed
+login_requests kind=bogus/status=whatever ACCEPTED (no CHECK)
+news status='zzz' category='yyy' ACCEPTED (no CHECK)
+teachers experience='abc' order='1.5' achievements='not json' ACCEPTED; typeof/json_valid = ('text', 'real', 0)
+messages read=7 ACCEPTED (no CHECK read IN (0,1))
+settings second row id='other' with invalid JSON ACCEPTED (no CHECK id='main' / json_valid)
+
+======== telegram_id uniqueness edge ========
+telegram_id '0222' accepted next to '222' (TEXT, no canonical form)
+
+======== EXPLAIN QUERY PLAN for real queries ========
+[worker cache_version]
+    SEARCH cache_version USING INTEGER PRIMARY KEY (rowid=?)
+[session.getSessionUser]
+    SEARCH s USING INDEX sqlite_autoindex_sessions_1 (id=?)
+    SEARCH a USING INDEX sqlite_autoindex_admins_1 (id=?)
+[session.createSession purge]
+    SCAN sessions
+[session.revokeAll]
+    SEARCH sessions USING COVERING INDEX idx_sessions_admin (admin_id=?)
+[session.revokeAll except]
+    SEARCH sessions USING INDEX idx_sessions_admin (admin_id=?)
+[approval purge expired]
+    SEARCH login_requests USING COVERING INDEX idx_login_requests_expires (expiresAt<?)
+[approval delete by secret_hash]
+    SEARCH login_requests USING INDEX sqlite_autoindex_login_requests_2 (secret_hash=?)
+[approval cancel]
+    SEARCH login_requests USING INDEX sqlite_autoindex_login_requests_2 (secret_hash=?)
+[approval poll]
+    SEARCH login_requests USING INDEX sqlite_autoindex_login_requests_2 (secret_hash=?)
+[approval claim]
+    SEARCH login_requests USING INDEX sqlite_autoindex_login_requests_1 (id=?)
+[approval reauth verifiedAt]
+    SEARCH sessions USING INDEX sqlite_autoindex_sessions_1 (id=?)
+[updates.findAdmin]
+    SEARCH admins USING INDEX sqlite_autoindex_admins_2 (telegram_id=?)
+[updates.handleCallback join]
+    SEARCH r USING INDEX sqlite_autoindex_login_requests_1 (id=?)
+    SEARCH a USING INDEX sqlite_autoindex_admins_1 (id=?)
+[FK cascade child lookup login_requests.admin_id]
+    SCAN login_requests
+[users list]
+    SCAN admins
+    USE TEMP B-TREE FOR ORDER BY
+[queries.getNewsList]
+    SEARCH news USING INDEX idx_news_status_published (status=?)
+    USE TEMP B-TREE FOR LAST TERM OF ORDER BY
+[queries.getNewsPage]
+    SEARCH news USING INDEX idx_news_status_published (status=? AND publishedAt<?)
+    USE TEMP B-TREE FOR LAST TERM OF ORDER BY
+[queries.getNewsById]
+    SEARCH news USING INDEX sqlite_autoindex_news_1 (id=?)
+[queries.getRelatedNews]
+    SEARCH news USING INDEX idx_news_status_published (status=?)
+    USE TEMP B-TREE FOR ORDER BY
+[queries.getNewsSitemapEntries]
+    SEARCH news USING INDEX idx_news_status_published (status=?)
+[queries.getTeachers]
+    SCAN teachers USING INDEX idx_teachers_order
+    USE TEMP B-TREE FOR LAST TERM OF ORDER BY
+[queries.getOlympiad]
+    SCAN olympiad USING INDEX idx_olympiad_year_place
+[queries.getFaq]
+    SCAN faq USING INDEX idx_faq_order
+[queries.getGallery]
+    SCAN gallery USING INDEX idx_gallery_created
+[queries.getSettings]
+    SEARCH settings USING INDEX sqlite_autoindex_settings_1 (id=?)
+[search news]
+    SEARCH news USING INDEX idx_news_status_published (status=?)
+[search teachers]
+    SCAN teachers USING INDEX idx_teachers_order
+[search faq]
+    SCAN faq USING INDEX idx_faq_order
+[admin list news default]
+    SCAN news
+    USE TEMP B-TREE FOR ORDER BY
+[admin list news filter status]
+    SEARCH news USING INDEX idx_news_status_published (status=?)
+    USE TEMP B-TREE FOR ORDER BY
+[admin list news cursor]
+    SCAN news
+    USE TEMP B-TREE FOR ORDER BY
+[admin list teachers default]
+    SCAN teachers USING INDEX idx_teachers_order
+    USE TEMP B-TREE FOR LAST TERM OF ORDER BY
+[admin list olympiad default]
+    SCAN olympiad USING INDEX idx_olympiad_year_place
+    USE TEMP B-TREE FOR LAST TERM OF ORDER BY
+[admin list faq default]
+    SCAN faq USING INDEX idx_faq_order
+    USE TEMP B-TREE FOR LAST TERM OF ORDER BY
+[admin list gallery cursor]
+    SEARCH gallery USING INDEX idx_gallery_created (createdAt<?)
+    USE TEMP B-TREE FOR LAST TERM OF ORDER BY
+[admin list messages default]
+    SCAN messages USING INDEX idx_messages_created
+    USE TEMP B-TREE FOR LAST TERM OF ORDER BY
+[admin list messages filter read]
+    SCAN messages
+    USE TEMP B-TREE FOR ORDER BY
+[admin list applications cursor]
+    SEARCH applications USING INDEX idx_applications_created (createdAt<?)
+    USE TEMP B-TREE FOR LAST TERM OF ORDER BY
+[admin list applications filter status]
+    SCAN applications
+    USE TEMP B-TREE FOR ORDER BY
+[isMediaReferenced news]
+    SCAN news
+[isMediaReferenced teachers]
+    SCAN teachers
+[isMediaReferenced gallery]
+    SCAN gallery
+[getCounts unread messages]
+    SCAN messages
+[getCounts unread applications]
+    SCAN applications
+[getCounts news]
+    SCAN news USING COVERING INDEX sqlite_autoindex_news_1
+[updateMany]
+    SEARCH messages USING INDEX sqlite_autoindex_messages_1 (id=?)

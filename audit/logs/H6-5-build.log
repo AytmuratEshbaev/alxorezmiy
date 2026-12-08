@@ -1,0 +1,88 @@
+
+> alxorezmiy-school@3.0.0 build
+> next build
+
+   ▲ Next.js 15.5.28
+   - Environments: .env.production
+
+   Creating an optimized production build ...
+ ✓ (pwa) Compiling for server...
+ ✓ (pwa) Compiling for server...
+ ✓ (pwa) Compiling for client (static)...
+ ○ (pwa) Service worker: /tmp/claude-0/s/093062480009/scratchpad/build/public/sw.js
+ ○ (pwa)   URL: /sw.js
+ ○ (pwa)   Scope: /
+ ○ (pwa) Custom runtimeCaching array found, using it instead of the default one.
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Parsing of /tmp/claude-0/s/093062480009/scratchpad/build/node_modules/next-intl/dist/esm/production/extractor/format/index.js for build dependencies failed at 'import(t(c).href)'.
+<w> Build dependencies behind this expression are ignored and might cause incorrect cache invalidation.
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Parsing of /tmp/claude-0/s/093062480009/scratchpad/build/node_modules/next-intl/dist/esm/production/extractor/format/index.js for build dependencies failed at 'import(t(c).href)'.
+<w> Build dependencies behind this expression are ignored and might cause incorrect cache invalidation.
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Parsing of /tmp/claude-0/s/093062480009/scratchpad/build/node_modules/next-intl/dist/esm/production/extractor/format/index.js for build dependencies failed at 'import(t(c).href)'.
+<w> Build dependencies behind this expression are ignored and might cause incorrect cache invalidation.
+ ✓ Compiled successfully in 22.7s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/17) ...
+   Generating static pages (4/17) 
+   Generating static pages (8/17) 
+   Generating static pages (12/17) 
+ ✓ Generating static pages (17/17)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /_not-found                            190 B         105 kB
+├ ƒ /[locale]                            1.62 kB         129 kB
+├ ƒ /[locale]/[...rest]                    190 B         105 kB
+├ ƒ /[locale]/about                        174 B         122 kB
+├ ƒ /[locale]/achievements                 287 B         122 kB
+├ ƒ /[locale]/admission                  3.29 kB         125 kB
+├ ƒ /[locale]/contact                    3.24 kB         125 kB
+├ ƒ /[locale]/directions                   174 B         122 kB
+├ ƒ /[locale]/faq                        3.35 kB         125 kB
+├ ƒ /[locale]/gallery                    4.54 kB         132 kB
+├ ƒ /[locale]/news                       3.31 kB         130 kB
+├ ƒ /[locale]/news/[id]                  4.13 kB         131 kB
+├ ƒ /[locale]/teachers                     415 B         128 kB
+├ ƒ /admin                               1.78 kB         116 kB
+├ ƒ /admin/applications                   4.5 kB         115 kB
+├ ƒ /admin/faq                           6.15 kB         117 kB
+├ ƒ /admin/gallery                       1.87 kB         118 kB
+├ ƒ /admin/login                         2.07 kB         107 kB
+├ ƒ /admin/messages                      3.83 kB         115 kB
+├ ƒ /admin/news                          3.37 kB         119 kB
+├ ƒ /admin/olympiad                      5.26 kB         116 kB
+├ ƒ /admin/settings                       3.8 kB         115 kB
+├ ƒ /admin/teachers                      3.54 kB         119 kB
+├ ƒ /admin/users                         4.56 kB         115 kB
+├ ƒ /api/admin/data/[collection]           190 B         105 kB
+├ ƒ /api/admin/data/[collection]/[id]      190 B         105 kB
+├ ƒ /api/admin/login                       190 B         105 kB
+├ ƒ /api/admin/login/poll                  190 B         105 kB
+├ ƒ /api/admin/logout                      190 B         105 kB
+├ ƒ /api/admin/reauth                      190 B         105 kB
+├ ƒ /api/admin/settings                    190 B         105 kB
+├ ƒ /api/admin/stats                       190 B         105 kB
+├ ƒ /api/admin/upload                      190 B         105 kB
+├ ƒ /api/admin/users                       190 B         105 kB
+├ ƒ /api/admin/users/[id]                  190 B         105 kB
+├ ƒ /api/apply                             190 B         105 kB
+├ ƒ /api/public/news                       190 B         105 kB
+├ ƒ /api/public/search                     190 B         105 kB
+├ ƒ /api/send-message                      190 B         105 kB
+├ ƒ /api/telegram/webhook                  190 B         105 kB
+├ ƒ /media/[...key]                        190 B         105 kB
+├ ○ /robots.txt                            190 B         105 kB
+└ ƒ /sitemap.xml                           190 B         105 kB
++ First Load JS shared by all             105 kB
+  ├ chunks/4696-1ddc8bb79af3674f.js      48.8 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js  54.2 kB
+  └ other shared chunks (total)          1.98 kB
+
+
+ƒ Middleware                             90.3 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+exit 0 duration 44s

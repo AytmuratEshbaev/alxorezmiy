@@ -1,0 +1,53 @@
+# Regex scan of all 996 reachable blobs (incl. .claude/skills). Columns: pattern, blob, path(s), line, masked value (first<=4 chars + ***, len, Shannon entropy, PH=placeholder-like)
+password_word	6d500efb	.claude/skills/accessibility/references/A11Y-PATTERNS.md	131	pass***(len=8,H=2.8,--)
+password_word	4398f228	.claude/skills/ui-ux-pro-max/SKILL.md	220	pass***(len=8,H=2.8,--)
+password_word	75cb670f	.claude/skills/ui-ux-pro-max/data/stacks/angular.csv	22	pass***(len=8,H=2.8,--)
+env_line	9d05db29	.claude/skills/ui-ux-pro-max/scripts/core.py	111	AVAILABLE_STACKS = list***(len=25,H=4.3,--)
+env_line	7d78e074	.env.production	5	NEXT_PUBLIC_SITE_URL=http***(len=21,H=4.1,--)
+env_line	7d78e074	.env.production	8	NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4A***(len=24,H=3.8,PH)
+hex32plus	063f47bc	cloudflare-env.d.ts	2	21b9***(len=32,H=3.6,--)
+env_line	6ea0b10c	docs/superpowers/plans/2026-05-15-nextjs-migration.md	292	NEXT_PUBLIC_SITE_URL=http***(len=21,H=4.1,--)
+env_line	861abfa3	.env.production	5	NEXT_PUBLIC_SITE_URL=http***(len=21,H=4.1,--)
+password_word	518b4e0f	scripts/create-admin.mjs	58	pass***(len=8,H=2.8,--)
+password_word	27eb74d1	src/app/admin/(panel)/users/page.tsx	24	pass***(len=8,H=2.8,--)
+password_word	27eb74d1	src/app/admin/(panel)/users/page.tsx	26	Pass***(len=8,H=2.8,--)
+password_word	741fe9cf	src/app/api/admin/login/route.ts	16	pass***(len=8,H=2.8,--)
+password_word	153427bd	src/app/api/admin/users/[id]/route.ts	34	pass***(len=8,H=2.8,--)
+password_word	6002c1e5	src/app/api/admin/users/route.ts	28	pass***(len=8,H=2.8,--)
+password_word	917495e5	src/lib/auth/password.ts	23	pass***(len=8,H=2.8,--)
+password_word	80494639	src/lib/auth/reauth.ts	11	pass***(len=8,H=2.8,--)
+password_word	c32c0f8e	src/app/admin/(panel)/users/page.tsx	76	Pass***(len=8,H=2.8,--)
+password_word	c32c0f8e	src/app/admin/(panel)/users/page.tsx	189	pass***(len=8,H=2.8,--)
+password_word	e7fb21a7	scripts/create-admin.mjs	53	pass***(len=8,H=2.8,--)
+password_word	3f32c41f	src/app/api/admin/login/route.ts	18	pass***(len=8,H=2.8,--)
+password_word	6f8bfb5c	src/app/api/admin/users/route.ts	22	pass***(len=8,H=2.8,--)
+env_line	dad24723	.env.local.example	25	NEXT_PUBLIC_SITE_URL=http***(len=21,H=4.1,--)
+generic_assign	be37e436	package-lock.json	6412	token": "^9.0***(len=6,H=1.9,--)
+generic_assign	be37e436	package-lock.json	6813	token": "^7.0***(len=6,H=1.9,--)
+generic_assign	be37e436	package-lock.json	7863	token": "^9.0***(len=6,H=2.3,--)
+password_word	d1fbceb6	admin/js/auth.js	60	pass***(len=8,H=2.8,--)
+google_api_key	0024014d	js/firebase-config.js	13	AIza***(len=39,H=4.8,--)
+generic_assign	0024014d	js/firebase-config.js	13	apiKey: "AIza***(len=39,H=4.8,--)
+imagekit_public	b07e8765	js/imagekit-upload.js	9	publ***(len=35,H=4.8,--)
+password_word	c781dca9	admin/js/auth.js	102	pass***(len=8,H=2.8,--)
+imagekit_public	1119e53d	js/imagekit-upload.js	9	publ***(len=35,H=4.8,--)
+emailjs	e19f53fa	contact.html	217	Emai***(len=7,H=2.8,--)
+password_word	546b23f6	admin/js/auth.js	58	pass***(len=8,H=2.8,--)
+
+# High-entropy scan (len>=20, H>=4.0, alnum mix; excl. package-lock & skills)
+7d78e074	.env.production:8	H=4.7	len=55	ctx=…''	val=NEXT***
+6a2250da	README.md:70	H=4.0	len=28	ctx=…'ilmasa, `.env.production` da `'	val=NEXT***
+5c785c2a	src/app/[locale]/directions/page.tsx:36	H=4.0	len=27	ctx=…"                <li>{t('"	val=dire***
+3a8df76e	src/lib/image-loader.ts:6	H=4.0	len=28	ctx=…' * '	val=NEXT***
+dafdce09	admin/faq.html:75	H=4.2	len=25	ctx=…'     <div style="display:grid;'	val=grid***
+fb01f863	admin/js/seed.js:87	H=4.1	len=22	ctx=…'.x/avataaars/svg?seed=Alisher&'	val=back***
+cd97e3ce	admin/news.html:157	H=4.2	len=25	ctx=…'     <div style="display:grid;'	val=grid***
+a8fdc9c7	admin/olympiad.html:85	H=4.2	len=25	ctx=…'     <div style="display:grid;'	val=grid***
+35e013b7	admin/settings.html:76	H=4.2	len=25	ctx=…'     <div style="display:grid;'	val=grid***
+c27d89e6	admin/teachers.html:154	H=4.2	len=25	ctx=…'     <div style="display:grid;'	val=grid***
+0024014d	js/firebase-config.js:13	H=4.8	len=39	ctx=…'  apiKey: "'	val=AIza***
+6a966dd3	achievements.html:119	H=4.3	len=20	ctx=…'8,11,.18) 1px, transparent 0);'	val=back***
+c1866197	404.html:34	H=4.3	len=20	ctx=…'      '	val=back***
+36d2d0bc	index.html:8	H=4.8	len=43	ctx=…'e-site-verification" content="'	val=VGxz***
+b07e8765	js/imagekit-upload.js:9	H=4.8	len=35	ctx=…"  publicKey: '"	val=publ***
+blobs scanned 996

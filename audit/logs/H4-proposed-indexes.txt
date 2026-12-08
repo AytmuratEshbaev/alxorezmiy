@@ -1,0 +1,9 @@
+[admin list news default] SCAN news USING INDEX idx_news_created | USE TEMP B-TREE FOR LAST TERM OF ORDER BY
+[admin list news cursor] SEARCH news USING INDEX idx_news_created (createdAt<?) | USE TEMP B-TREE FOR LAST TERM OF ORDER BY
+[isMediaReferenced news] SEARCH news USING INDEX idx_news_image (imageId=?)
+[isMediaReferenced teachers] SEARCH teachers USING COVERING INDEX idx_teachers_photo (photoId=?)
+[isMediaReferenced gallery] SEARCH gallery USING COVERING INDEX idx_gallery_file (fileId=?)
+[getCounts unread messages] SEARCH messages USING COVERING INDEX idx_messages_read (read=?)
+[getCounts unread applications] SEARCH applications USING COVERING INDEX idx_applications_read (read=?)
+[FK child login_requests.admin_id] SEARCH login_requests USING COVERING INDEX idx_login_requests_admin (admin_id=?)
+[session purge simplified] SEARCH sessions USING COVERING INDEX idx_sessions_expires (expiresAt<?)

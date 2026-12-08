@@ -1,0 +1,54 @@
+findings/H1.md-79-[H1-01] The bot token is the only root of trust for webhook authentication: whoever holds TELEGRAM_BOT_TOKEN can forge Telegram updates and log in as any admin without the admin doing anything
+findings/H1.md-108-[H1-02] No containment or recovery path for a compromised admin identity or a leaked token: there is no "log out everywhere", no way to change an admin's Telegram ID, no removal tool, and no runbook
+findings/H1.md-140-[H1-03] Flat admin management lets any admin (or anyone holding a freshly approved session) delete every other admin, unnoticed; reauth is a blanket 15-minute window not bound to the action
+findings/H10.md-73-[H10-02] Telegram webhook failures are mostly invisible: secret mismatch returns 401 without a log, Bot API errors in callbacks are swallowed, and nothing watches `getWebhookInfo`
+findings/H10.md-87-[H10-03] No error tracking: no Sentry/Toucan, no `instrumentation.ts` / `onRequestError`, and client errors only go to the visitor's own console
+findings/H10.md-96-[H10-04] No monitoring or alerting is configured or documented (uptime, 5xx rate, D1 quota, Resend, webhook), and Workers Logs depend on defaults
+findings/H10.md-123-[H10-07] Admin and security events are not logged at all (new angles on V2S-01): login start/approve/deny, "not an admin" bot contacts, session creation, admin add/remove, upload, settings change
+findings/H10.md-150-[H10-10] Business signal: nothing tells the school that applications stopped arriving
+findings/H11.md-31-[H11-02] Third-party recipients of form data are not disclosed, and the Google Maps iframe loads on /contact without any notice
+findings/H11.md-40-[H11-03] No runbooks: key rotation, Telegram outage, incident response, admin add/remove and data-subject requests are undocumented
+findings/H11.md-49-[H11-04] The email setup documents the sandbox limitation but not the domain steps, and the code silently falls back to the sandbox sender
+findings/H11.md-58-[H11-05] The deployed site starts with empty school details; there is no launch checklist for content and requisites
+findings/H3.md-77-[H3-01] Legacy Firebase / Vercel / ImageKit setup in git history shows live-capable infrastructure with old PII and unauthenticated endpoints; no decommission step exists
+findings/H4.md-93-[H4-01] Unauthenticated login requests can exhaust the D1 Free-plan daily write quota, and when any D1 daily limit is hit every query fails until 00:00 UTC (site-wide outage)
+findings/H4.md-122-[H4-02] No backup or restore runbook. A D1 Time Travel restore (whole database, in place) brings back removed admins and sessions, loses PII received after the restore point, reuses old `cache_version` keys, and cannot bring back deleted R2 images
+findings/H4.md-157-[H4-03] Applicants' and parents' personal data is stored in Cloudflare D1 outside Uzbekistan, which likely conflicts with the national personal-data localization rule
+findings/H5.md-34-[H5-01] Critical advisory in cross-spawn (build/dev-only, Windows command injection)
+findings/H5.md-51-[H5-02] High advisories in wrangler 4.153.0 -> miniflare -> ws 8.21.0 (deploy/dev tooling)
+findings/H5.md-65-[H5-03] Next.js 15.5.28 is behind the 15.5.29 patch and carries three moderate advisories that touch the Worker runtime
+findings/H5.md-110-[H5-06] @ducanh2912/next-pwa is unmaintained (last publish 2024-09-18) and locks an unfixable glob chain; it generates the service worker served to every visitor
+findings/H6.md-42-[H6-02] Production dependencies have known advisories, including Next.js
+findings/H7.md-45-[H7-02] sniffImageType and isSafeMediaKey (pure security functions) have no unit tests
+findings/H7.md-90-[H7-07] No smoke or e2e test after deploy and no migration-on-prod-schema check
+findings/H7.md-99-[H7-08] No test that schema.ts collection definitions match migrations
+findings/H8.md-22-[H8-01] Conflicting hreflang signals: next-intl HTTP `Link` header says `kk` and x-default `/`, HTML says `kaa` and x-default `/uz`
+findings/H9.md-22-[H9-01] `npm run deploy` ships the local working tree to production with no gate (no lint, typecheck, test, clean-tree or branch check)
+findings/H9.md-41-[H9-02] No CI/CD pipeline and no branch protection; Workers Builds would fail on the broken lockfile
+findings/H9.md-70-[H9-04] No health endpoint, no post-deploy smoke test, and no step that checks the Telegram webhook after a release or domain change
+findings/H9.md-88-[H9-05] No staging or preview environment; every deploy goes straight to the live site and cannot be tried on the real edge first
+findings/H9.md-114-[H9-07] Free-plan Worker limits are a real risk for Next.js SSR; the plan is not pinned or monitored
+findings/L1.md-30-[L1-01] Degraded (D1-failure) renders are returned as HTTP 200 and therefore edge-cached for up to 30 min
+findings/L2.md-22-[L2-01] Image resizing disabled in production: every next/image srcset entry points to the same original file
+findings/L3.md-26-[L3-01] Dark theme: white / #efefef text on var(--navy) becomes unreadable (1.7-1.95:1)
+findings/L3.md-43-[L3-02] Light theme: hover state paints the icon in the same colour as the background (carousel arrows, mobile-nav close)
+findings/L3.md-58-[L3-03] Form inputs below 16px on mobile -> iOS Safari zooms the page on focus
+findings/L3.md-73-[L3-04] Admin off-canvas sidebar stays keyboard-focusable and exposed to screen readers when closed (<=992px)
+findings/L3.md-87-[L3-05] Admin: `.main-content` flex item has no `min-width:0`, so tables (min-width 600px) can push the whole page wider than a phone screen
+findings/L3.md-101-[L3-06] Admin panel: many text/button colours fail 4.5:1 (down to 1.99:1)
+findings/V1-C.md-81-[V1C-02] One transient D1 error makes a page render empty (200) via `safe()`, and the worker caches that degraded page for 30 minutes
+findings/V1-C.md-102-[V1C-03] Client-side expiry uses the device clock against the server's absolute `expiresAt`: a device clock running 5 or more minutes fast can never log in or reauth
+findings/V1-C.md-123-[V1C-04] During a D1 outage the edge cache is bypassed (not used as a fallback), and every request retries the `cache_version` query
+findings/V1-S.md-41-[V1S-01] A login request can be approved by a phished admin: anyone can send the deep link, the prompt offers 3 buttons (1-in-3 blind guess), and one approval also gives the 15-minute "recent verification" needed to add a backdoor admin
+findings/V1-S.md-64-[V1S-02] A stolen session can send reauth prompts to the admin over and over (MFA fatigue, 1-in-3 per blind tap), and "Bu men emas" does not end the session that asked
+findings/V2-C.md-49-[V2C-01] A stale edit form saves a deleted R2 key and deletes the newer image (no optimistic concurrency)
+findings/V2-S.md-81-[V2S-01] PII export/deletion, public contact settings and content deletion need only a session — no step-up, no audit trail
+findings/V3-C.md-38-[V3C-01] next-pwa reloads every open page when the connection returns — typed form data and admin edits are lost
+findings/V3-C.md-55-[V3C-02] Edge-cached HTML/RSC outlives a deploy — for up to 30 min pages reference deleted JS chunks (no hydration: forms stay disabled)
+findings/V3-C.md-69-[V3C-03] Admin notifications use the Resend sandbox sender and fail silently — new applications can go unnoticed
+findings/V3-C.md-82-[V3C-04] IPv6 visitors: a /64 CIDR string is sent to Turnstile siteverify as `remoteip`
+findings/V3-S.md-32-[V3S-01] Quadratic-time email regex runs on unbounded input before the length check (unauthenticated CPU DoS)
+findings/V3-S.md-49-[V3S-02] IPv6 clients: Turnstile `remoteip` is sent as a "/64" CIDR string, not an IP address
+findings/V4a-C.md-40-[V4aC-01] Search, status filters and counters on the applications, messages and news pages only look at rows already loaded (100 per page)
+findings/V4a-C.md-57-[V4aC-02] Browser Back (mouse back button, Android back, iOS swipe) while an editor modal is open silently discards the unsaved form
+findings/V4b-C.md-48-[V4bC-01] useUnsavedGuard ignores in-app navigation: settings edits are lost on a sidebar click or Back, and logout destroys the session before the "leave page?" prompt

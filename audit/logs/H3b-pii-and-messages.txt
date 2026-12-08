@@ -1,0 +1,34 @@
+# Personal-data scan across all 145 commits (git grep per revision; excl. .claude/skills, package-lock.json). Values partially masked.
+## Distinct Uzbek phone numbers (+998...), occurrences across revisions:
+      7 +998 61 000 00 **
+   1000 +998 61 222-33-**
+     17 +998 90 123 45 **
+     76 +9986122233**
+## Distinct e-mail addresses in file content (local part masked):
+1076 inf***@alxorazmiy-nukus.uz
+254 onb***@resend.dev
+245 adm***@alxorazmiy.uz
+145 ema***@example.com
+15 adm***@alxorezmiy.uz
+8 nor***@alxorezmiy.uz
+7 inf***@alxorezmiy.uz
+5 old***@test.uz
+3 you***@example.com
+## Commit identities (author/committer, masked):
+    238 AytmuratEshbaev <a.e***@gmail.com>
+      4 AytmuratEshbaev <a.e***@gmmail.com>
+     12 AytmuratEshbaev <ayt***@gmail.com>
+     18 Claude <nor***@anthropic.com>
+      1 GitHub <nor***@github.com>
+     16 Sanjar030609 <tle***@gmail.com>
+      1 aytmurat-dev <ayt***@gmail.com>
+## Seed/demo people data: admin/js/seed.js (d0c38d2 'Add seed page with placeholder data', deleted 3456006): 8 teacher names + 8 olympiad 'student' names, no phones/emails/birthdates; js/firebase-config.js DemoData: school settings only.
+## Binary/image metadata: assets/images/logo.png (blob ad8203d0, dda4a89..67c4ba7) and logo.webp carry Canva XMP: pdf:Author AYTM*** (= git author name), CreatorTool Canv***, Attrib:FbId 5252***; no GPS/EXIF location. hero.webp: no EXIF/XMP.
+## Commit-message scan (patterns: AIza, re_, bot token, 0x4AAA, private_***, eyJ, ghp_, Bearer, token=/key=, password/parol/secret, *.vercel.app/*.workers.dev, BEGIN): only prose hits:
+- Adminlar: ism tahrirlash, boshqa admin parolini tiklash, joriy parol bilan tasdiqlash
+- Admin qo'shish/o'chirish/parol tiklash uchun joriy parol bilan qayta autentifikatsiya
+- Admin auth: Firebase Auth o'rniga o'z tizimi — PBKDF2 parol, HttpOnly sessiya cookie,
+- Yangi: Adminlar boshqaruvi (qo'shish/o'chirish/parol), Qabul arizalari sahifasi
+Admin: replace alert() with Toast + add ESC, logout confirm, password reveal
+- Login: password show/hide toggle, prettier error banner.
+Update all URLs from alxorezmiy.vercel.app to alxorezmiy.uz

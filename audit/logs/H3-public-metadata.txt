@@ -1,0 +1,10 @@
+# public/assets/images/logo.webp XMP (masked)
+chunk VP8X 10
+chunk VP8  8314
+chunk EXIF 78
+chunk XMP  1341
+<Attrib:Data>{&quot;doc&quot;:&quot;DAG_***&quot;,&quot;user&quot;:&quot;UAD1***&quot;,&quot;brand&quot;:&quot;BAD1***&quot;}</
+<Attrib:ExtId>7489***</
+<Attrib:FbId>5252***</
+<pdf:Author><personal name, masked></
+<xmp:Crea***>Canva (Renderer) doc=DAG_*** user=UAD1*** brand=BAD1***</

@@ -1,0 +1,30 @@
+# VER-01: two 'next build' runs of the SAME source (git HEAD d48e458 tracked files) in the SAME scratch dir (/tmp/claude-0/s/093062480009/scratchpad/ver01-build), NEXT_TELEMETRY_DISABLED=1
+# build1 BUILD_ID=aHeLOjhG4A6Ebismq20xV ; build2 BUILD_ID=EHRnRIEn0jANWLxEABFaQ
+# files under .next/static/{chunks,css}: build1=70 build2=69
+# names present in build1 but missing in build2 (=> would 404 after deploying build2 if build1 HTML is still edge-cached):
+chunks/2701.85651478f2933ddb.js
+chunks/602-6f0b9226e535a880.js
+chunks/8500-cbba9c4639e54821.js
+chunks/app/[locale]/admission/page-560cc437c140ef5d.js
+chunks/app/[locale]/contact/page-736e8abf18efb348.js
+chunks/app/[locale]/error-7e63668964ab9646.js
+chunks/app/[locale]/faq/page-a08347ee4025e2da.js
+chunks/app/[locale]/gallery/page-664b966057305c1e.js
+chunks/app/[locale]/layout-20a453e430b603f7.js
+chunks/app/[locale]/news/[id]/page-148d16115f6477f2.js
+chunks/app/[locale]/news/page-efadd77aff4ae91f.js
+chunks/app/admin/(panel)/applications/page-55e952a2adc79e0a.js
+chunks/app/admin/(panel)/faq/page-eb2533acfc328b9f.js
+chunks/app/admin/(panel)/gallery/page-481afa41d46736d3.js
+chunks/app/admin/(panel)/messages/page-ddec45cce94928e6.js
+chunks/app/admin/(panel)/news/page-aab53e156bcc599c.js
+chunks/app/admin/(panel)/olympiad/page-416863ce5681dc06.js
+chunks/app/admin/(panel)/page-db59ebbca55fca7d.js
+chunks/app/admin/(panel)/settings/page-a1d9706362b7e697.js
+chunks/app/admin/(panel)/teachers/page-daa21153c9c50663.js
+chunks/app/admin/(panel)/users/page-2db03630c4831daf.js
+chunks/app/admin/layout-9c5ab1b41daabcc2.js
+chunks/webpack-2897128a6048209c.js
+css/0194a79496706aaa.css
+css/45640d99542bd47b.css
+# count missing: 25

@@ -1,0 +1,52 @@
+# Env/secret names read in code (grep process.env|getSecret|env.X), HEAD d48e458
+src/components/ui/Turnstile.tsx:12:const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '';
+src/app/robots.ts:4:  const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://alxorezmiy.uz').replace(/\/$/, '');
+src/app/sitemap.ts:33:  const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://alxorezmiy.uz').replace(/\/$/, '');
+src/lib/image-loader.ts:10:  process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_IMAGE_RESIZING !== '0';
+src/lib/telegram/bot.ts:8:  return getSecret('TELEGRAM_BOT_TOKEN');
+src/lib/media.ts:6:export const MEDIA_BASE = (process.env.NEXT_PUBLIC_MEDIA_URL || '/media').replace(/\/$/, '');
+src/lib/cf.ts:13:/** Secret yoki var: avval binding'dan, keyin process.env'dan (next dev uchun). */
+src/lib/cf.ts:14:export function getSecret(name: string): string | undefined {
+src/lib/cf.ts:17:  return process.env[name] || undefined;
+src/lib/seo.ts:8:export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://alxorezmiy.uz').replace(
+src/lib/email.ts:15:  const apiKey = getSecret('RESEND_API_KEY');
+src/lib/email.ts:16:  const to = getSecret('ADMIN_EMAIL');
+src/lib/email.ts:18:  const from = getSecret('RESEND_FROM') || 'Al-Xorazmiy <onboarding@resend.dev>';
+src/lib/turnstile.ts:10:  const secret = getSecret('TURNSTILE_SECRET_KEY');
+src/lib/turnstile.ts:12:    if (process.env.NODE_ENV === 'production') {
+src/lib/turnstile.ts:59:    return new URL(process.env.NEXT_PUBLIC_SITE_URL || '').hostname.replace(/^www\./, '');
+next.config.mjs:6:if (process.env.NODE_ENV === 'development') initOpenNextCloudflareForDev();
+next.config.mjs:12:  disable: process.env.NODE_ENV === 'development',
+scripts/setup-bot.mjs:51:const token = process.env.TELEGRAM_BOT_TOKEN || (await askHidden('Bot token (BotFather): '));
+
+# .env.production (values masked)
+NEXT_PUBLIC_SITE_URL=https://alxorezmiy.uz
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4A***
+NEXT_PUBLIC_IMAGE_RESIZING=0
+NEXT_PUBLIC_MEDIA_URL=
+
+# .dev.vars.example keys
+TELEGRAM_BOT_TOKEN=
+RESEND_API_KEY=
+ADMIN_EMAIL=
+TURNSTILE_SECRET_KEY=
+
+# wrangler.jsonc vars
+	"vars": {
+		"NEXT_PUBLIC_SITE_URL": "https://alxorezmiy.uz",
+		"RESEND_FROM": "Al-Xorazmiy <onboarding@resend.dev>"
+	}
+	// Secret'lar (dashboard yoki `npx wrangler secret put <NOM>`):
+	//   TELEGRAM_BOT_TOKEN (admin login), RESEND_API_KEY, ADMIN_EMAIL, TURNSTILE_SECRET_KEY
+
+# setup-bot site source
+function siteFromWrangler() {
+  try {
+    const text = readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8');
+    return /"NEXT_PUBLIC_SITE_URL"\s*:\s*"([^"]+)"/.exec(text)?.[1];
+  } catch {
+    return undefined;
+  }
+}
+
+const site = (arg('site') || siteFromWrangler() || '').replace(/\/+$/, '');

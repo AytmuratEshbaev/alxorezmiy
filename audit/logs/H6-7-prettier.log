@@ -1,0 +1,27 @@
+Checking formatting...
+[warn] .claude/skills/accessibility/references/A11Y-PATTERNS.md
+[warn] .claude/skills/accessibility/references/WCAG.md
+[warn] .claude/skills/accessibility/SKILL.md
+[warn] .claude/skills/design-audit/SKILL.md
+[warn] .claude/skills/design-taste-frontend/SKILL.md
+[warn] .claude/skills/find-skills/SKILL.md
+[warn] .claude/skills/high-end-visual-design/SKILL.md
+[warn] .claude/skills/redesign-existing-projects/SKILL.md
+[warn] .claude/skills/ui-typography/css-templates.md
+[warn] .claude/skills/ui-typography/html-entities.md
+[warn] .claude/skills/ui-typography/SKILL.md
+[warn] .claude/skills/ui-ux-pro-max/SKILL.md
+[warn] .claude/skills/web-design-guidelines/SKILL.md
+[warn] cloudflare-env.d.ts
+[warn] docs/superpowers/plans/2026-05-15-nextjs-migration.md
+[warn] docs/superpowers/qa-report.md
+[warn] docs/superpowers/specs/2026-05-15-nextjs-migration-design.md
+[warn] IMPROVEMENT_PLAN.md
+[warn] README.md
+[warn] src/components/faq/FaqAccordion.tsx
+[warn] src/i18n/routing.ts
+[warn] src/styles/admin.css
+[warn] src/styles/responsive.css
+[warn] wrangler.jsonc
+[warn] Code style issues found in 24 files. Run Prettier with --write to fix.
+exit 1

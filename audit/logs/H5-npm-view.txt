@@ -1,0 +1,44 @@
+== @ducanh2912/next-pwa
+{"version": "10.2.9", "time.modified": "2024-09-18T18:46:40.996Z", "repository.url": "git+https://github.com/DuCanhGH/next-pwa.git"}
+== @opennextjs/cloudflare
+{"version": "1.20.20", "time.modified": "2026-12-04T14:21:02.300Z", "repository.url": "git+https://github.com/opennextjs/opennextjs-cloudflare.git"}
+== next
+{"version": "16.5.1", "time.modified": "2026-12-08T00:00:19.668Z", "repository.url": "vercel/next.js"}
+== next-intl
+{"version": "4.16.4", "time.modified": "2026-12-07T09:09:49.671Z", "repository.url": "git+https://github.com/amannn/next-intl.git"}
+== react
+{"version": "19.3.1", "time.modified": "2026-12-07T16:20:33.808Z", "repository.url": "git+https://github.com/react/react.git"}
+== react-dom
+{"version": "19.3.1", "time.modified": "2026-12-07T16:22:37.639Z", "repository.url": "git+https://github.com/react/react.git"}
+== @cloudflare/workers-types
+{"version": "5.20261207.1", "time.modified": "2026-12-07T22:18:16.712Z", "repository.url": "git+https://github.com/cloudflare/workerd.git"}
+== @types/node
+{"version": "26.6.11", "time.modified": "2026-11-26T00:49:59.896Z", "repository.url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"}
+== @types/react
+{"version": "19.3.3", "time.modified": "2026-11-25T14:37:51.917Z", "repository.url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"}
+== @types/react-dom
+{"version": "19.3.0", "time.modified": "2026-10-04T09:19:01.470Z", "repository.url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"}
+== eslint
+{"version": "10.16.0", "time.modified": "2026-11-27T16:23:21.665Z", "repository.url": "git+https://github.com/eslint/eslint.git"}
+== eslint-config-next
+{"version": "16.5.1", "time.modified": "2026-12-07T23:49:20.056Z", "repository.url": "vercel/next.js"}
+== prettier
+{"version": "3.10.2", "time.modified": "2026-12-03T08:35:33.815Z", "repository.url": "git+https://github.com/prettier/prettier.git"}
+== typescript
+{"version": "7.0.2", "time.modified": "2026-12-08T08:31:00.996Z", "repository.url": "git+https://github.com/microsoft/TypeScript.git"}
+== wrangler
+{"version": "4.171.1", "time.modified": "2026-12-07T10:20:20.459Z", "repository.url": "git+https://github.com/cloudflare/workers-sdk.git"}
+== cross-spawn
+{"version": "8.0.0", "time.modified": "2026-11-29T05:12:21.160Z", "repository.url": "git+https://github.com/moxystudio/node-cross-spawn.git"}
+== ws
+{"version": "8.23.1", "time.modified": "2026-11-27T18:19:04.650Z", "repository.url": "git+https://github.com/websockets/ws.git"}
+== miniflare
+{"version": "4.20260730.0", "time.modified": "2026-12-07T10:06:43.119Z", "repository.url": "git+https://github.com/cloudflare/workers-sdk.git"}
+== glob
+{"version": "15.0.2", "time.modified": "2026-12-06T22:25:08.925Z", "repository.url": "git+ssh://git@github.com/isaacs/node-glob.git"}
+== minimatch
+{"version": "11.0.11", "time.modified": "2026-12-07T18:05:49.090Z", "repository.url": "git+ssh://git@github.com/isaacs/minimatch.git"}
+== terser
+{"version": "5.51.4", "time.modified": "2026-11-20T18:14:23.409Z", "repository.url": "git+https://github.com/terser/terser.git"}
+== workbox-build
+{"version": "7.4.1", "time.modified": "2026-05-04T20:21:43.649Z", "repository.url": "git+https://github.com/googlechrome/workbox.git"}

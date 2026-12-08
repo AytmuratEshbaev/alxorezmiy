@@ -1,0 +1,18 @@
+# VER-01: npm ci --dry-run --offline on a copy of package.json + package-lock.json (node v22.23.5, npm 10.9.9)
+npm error code EUSAGE
+npm error
+npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.
+npm error
+npm error Missing: @swc/helpers@0.5.24 from lock file
+npm error
+exit 1
+# VER-01: same check with Node v24.22.3, npm 11.19.1
+add @aws-crypto/sha256-browser 5.2.0
+add @smithy/util-utf8 2.3.0
+add @aws-crypto/sha1-browser 5.2.0
+add @smithy/util-utf8 2.3.0
+add @ast-grep/napi-linux-x64-gnu 0.45.3
+add @ast-grep/napi 0.45.3
+
+added 875 packages in 1s
+exit 0

@@ -1,0 +1,5 @@
+FAIL getSessionUser (every /admin page + /api/admin/*) -> no such column: a.telegram_id
+FAIL createApproval (POST /api/admin/login) -> no such table: login_requests
+FAIL findAdmin (webhook /start) -> no such column: telegram_id
+OK   public getNewsList (unaffected)
+OK   worker cache_version (unaffected)

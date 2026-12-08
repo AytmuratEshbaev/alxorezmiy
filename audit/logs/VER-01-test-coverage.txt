@@ -1,0 +1,26 @@
+# VER-01: modules loaded by the only test file (scripts/test-auth.cjs), unique:
+load('@/app/api/admin/login/poll/route')
+load('@/app/api/admin/login/route')
+load('@/app/api/admin/logout/route')
+load('@/app/api/admin/reauth/route')
+load('@/app/api/admin/users/[id]/route')
+load('@/app/api/admin/users/route')
+load('@/app/api/telegram/webhook/route')
+load('@/lib/auth/approval')
+load('@/lib/auth/session')
+load('@/lib/telegram/bot')
+load('@/lib/telegram/updates')
+# transitive src imports of loaded modules are also loaded (e.g. @/lib/http via users routes); @/lib/cf, @/lib/telegram/bot (15/16 tests), next/headers, react are mocked
+# test files in repo (git ls-files | grep test/spec):
+scripts/test-auth.cjs
+# CI config:
+ls: cannot access '.github': No such file or directory
+ls: cannot access '.gitlab-ci.yml': No such file or directory
+ls: cannot access '.circleci': No such file or directory
+# deploy script:
+16:    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+# next build already runs lint+types (from H6 logs):
+   Linting and checking validity of types ...
+   Linting and checking validity of types ...
+# grep worker|apply|send-message|upload|admin/data|settings|media in test file:
+(no matches)

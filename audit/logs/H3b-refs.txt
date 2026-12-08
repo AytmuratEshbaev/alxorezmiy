@@ -1,0 +1,94 @@
+# H3b refs scanned (2026-12-08); HEAD d48e458; shallow file present: no
+refs/heads/ccr-6a95b536-7a5o7i d48e458 commits=142
+refs/heads/main d48e458 commits=142
+refs/remotes/origin/ccr-6a95b536-7a5o7i d48e458 commits=142
+refs/remotes/origin/feat/certificates 9ad598f commits=143
+refs/remotes/origin/feat/redesign 56f4dd6 commits=145
+refs/remotes/origin/main d48e458 commits=142
+refs/remotes/origin/migrate/cloudflare ef3ae82 commits=135
+total unique commits (git rev-list --all): 145
+unique objects reachable: 1955; packed unique: 1955; unreachable/dangling (git fsck): 0
+blobs reachable: 996
+tags: 0; stash: 0; notes: 0
+
+## Commits NOT covered by H3 (shallow boundary bcb6112 + unmerged branches): 80 commits, 432 blobs
+2026-05-07 5d97239 Major refactor: site shell, Settings integration, SEO, polish
+2026-05-07 6832939 Fix modal scroll: form flex layout + image preview contain
+2026-05-07 91af3df Add 5 modules: Olympiad, Gallery, FAQ, Settings, Contact form + Messages admin
+2026-05-07 bb2bc59 Fix auth guard infinite loop with cleanUrls
+2026-05-07 d0c38d2 Add seed page with placeholder data for News, Teachers, Olympiad, Gallery, FAQ
+2026-05-07 e840293 Change toifa field to select dropdown with predefined values
+2026-05-07 f142c4a Add Teachers module: Firestore CRUD + ImageKit + 4 languages
+2026-05-07 f495086 save
+2026-05-07 f5a2edb Replace order field with achievements list (multilingual-ready)
+2026-05-07 f899fd0 Add News module: Firestore CRUD + ImageKit + 4 languages
+2026-05-08 1952713 Revert "Simplify admin redirect: only /admin (no /admin/)"
+2026-05-08 1f1e164 Integrate logo.png across navbar, favicon, manifest
+2026-05-08 3351aaa Revert "Add /admin redirect to login + bump SW cache version"
+2026-05-08 383850e Fix dashboard CSS not loading on /admin URL (no trailing slash)
+2026-05-08 39e59fb Major updates: hero particles, news detail, email API, perf, analytics
+2026-05-08 4d1d8c4 Fix missing navbar/footer on teachers and gallery pages
+2026-05-08 5832465 Fix admin auth redirect loop with authStateReady()
+2026-05-08 6ea7f62 Update all URLs from alxorezmiy.vercel.app to alxorezmiy.uz
+2026-05-08 785d15c Add Google Search Console verification meta tag
+2026-05-08 7d11da1 Settings full/short name: integrate everywhere (Variant C)
+2026-05-08 8590185 Fix ghost button visibility on hero (always white, subtle bg + blur)
+2026-05-08 a58f4c4 Add /admin redirect to login + bump SW cache version
+2026-05-08 ad8bb03 Polish A+B: skeletons, empty states, mobile nav, admin filters, custom confirm
+2026-05-08 ba9de01 Polish 2/2: 404 page, accessibility, loading skeletons
+2026-05-08 c1d3383 Revert "Fix admin auth redirect loop with authStateReady()"
+2026-05-08 c37df56 Polish 1/2: animations, SVG icons, search, PWA
+2026-05-08 c9bd376 Redesign admin dashboard — Midnight Math style
+2026-05-08 cd30762 Major redesign: Midnight Math design system
+2026-05-08 dda4a89 Fix navbar logo: use nav.location instead of hero.subtitle
+2026-05-08 ef2d411 Simplify admin redirect: only /admin (no /admin/)
+2026-05-10 5a32c7e Redesign full site to "Geometry of Knowledge" aesthetic
+2026-05-11 073c0ad Achievements page polish + global page-header fix
+2026-05-11 0bef050 Hero h1: bump line-height + font-size per request
+2026-05-11 0c853e3 Hero rhythm: relax h1 line-height + anchor content to top
+2026-05-11 2865dcb Fix search modal — CSS class names mismatched the JS markup
+2026-05-11 3b71605 Navbar: drop logo white circle (light), enlarge logo + navbar
+2026-05-11 42c4dc9 Navbar refinements: drop CTA, rename Kontakt → Bog'lanish, restyle search
+2026-05-11 55ae910 Hero polish round: stronger overlay, scroll cue, peek, micro-spacing
+2026-05-11 6639569 Navbar-inner: +10px left padding (12 → 22px)
+2026-05-11 67c4ba7 Polish round 1 — accessibility, IT identity, refined details
+2026-05-11 6b9735d Hero content: widen 760 → 880px so 'Muhammad al-Xorazmiy' fits on one line
+2026-05-11 6d7a230 Nav dropdown caret: bigger + bolder so 'Maktab haqida' clearly nested
+2026-05-11 736df1d Lang dropdown: drop flag emojis, show full language names only
+2026-05-11 79d91a2 Redesign to "Algorithm" — navy + amber tech-forward palette
+2026-05-11 7a55208 Shrink hero heading + cap hero to exactly 100vh
+2026-05-11 83dd166 Redesign navbar + hero (CBS-inspired floating pill + photo hero)
+2026-05-11 a0b8e06 Hero: restore vertical balance + tighter eyebrow→h1 binding
+2026-05-11 a5e463d Hero: scroll cue → chevron-down icon, min-height 100vh
+2026-05-11 bec1861 Hero eyebrow: 'IT va Aniq fanlar maktabi' (no branch suffix)
+2026-05-11 c085de9 Hero h1: show full school name (no truncation)
+2026-05-11 c9d61d3 Nav caret: survive i18n translation pass
+2026-05-11 ea79edd Hero h1: revert font-size, keep line-height 1.2
+2026-05-11 ebbb214 Fix hero rendering — wrong photo path + invisible content
+2026-05-11 f3380f4 Replace favicon with logo.webp + localize browser tab title
+2026-05-11 f9ef5e3 Navbar V2 + new achievements.html page
+2026-05-11 fbfd27c Hero h1: line-height 1.2 + ~2px larger
+2026-05-15 01fc4d3 Phase 2.7: ImageKit URL transformer and uploader
+2026-05-15 08cdb6b Phase 1.2: add tsconfig.json
+2026-05-15 301fc74 Refine migration strategy: in-place on branch, per-phase cleanup
+2026-05-15 35599b0 Phase 2.6: client-side Firestore helpers for admin panel
+2026-05-15 593a3f4 Phase 3.2: i18n routing config, request loader, and middleware
+2026-05-15 5ced41a Phase 2.5: server-side Firestore typed queries
+2026-05-15 5e6852c Phase 1.7: add minimal next-intl request stub to satisfy plugin
+2026-05-15 703a258 Phase 1.5: add root + locale layouts and home placeholder
+2026-05-15 7164766 Phase 2.1: type definitions for Firebase entities
+2026-05-15 8779a86 Phase 2.2: utility helpers (escapeHtml, getLocalizedField, formatDate, classNames)
+2026-05-15 9820ee4 Add Next.js migration implementation plan
+2026-05-15 9a8bfd7 Phase 1.4: add ESLint and Prettier configs
+2026-05-15 9e3fbec Phase 1.3: add next.config.mjs with next-intl plugin
+2026-05-15 a747d99 Phase 2.3: Firebase client SDK + utils typing fix
+2026-05-15 a969b4d Phase 3.4: ThemeContext provider with localStorage + system preference
+2026-05-15 e189ac1 Phase 2.4: Firebase Admin SDK initialization
+2026-05-15 e21a2c6 Add Next.js migration design spec
+2026-05-15 e7893ed Phase 3.3: locale layout with NextIntlClientProvider and theme no-flash script
+2026-05-15 f1bfd7e Phase 3.1: migrate translation files to src/messages
+2026-05-15 f7ed1a9 Phase 1.1: replace package.json with Next.js stack
+2026-05-15 fe01fa2 Phase 1.6: add env template and update .gitignore for Next.js
+2026-10-28 9ad598f feat(achievements): sertifikatlar bo'limi (IELTS, SAT, CEFR, Milliy sertifikat)
+2026-11-03 7082106 feat(ui): barcha ommaviy sahifalar rasmiy uslubda qayta chizildi
+2026-11-23 56f4dd6 feat(achievements): sertifikat berilgan sanasi (issuedAt) kun.oy.yil ko'rinishida

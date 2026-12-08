@@ -1,0 +1,11 @@
+N=5000 bytes=5003 original=58.4ms fixed=0.09ms
+N=10000 bytes=10003 original=239.8ms fixed=0.00ms
+N=20000 bytes=20003 original=790.1ms fixed=0.00ms
+N=40000 bytes=40003 original=2751.1ms fixed=0.00ms
+N=80000 bytes=80003 original=11194.7ms fixed=0.01ms
+shape 'a.'x20000 bytes=40003 original=1622.3ms
+shape no-dot 40000 bytes=40002 original=0.1ms
+Paid: per attacking IP/PoP: 216000 req/month x 30000 ms = 6.48e9 CPU-ms
+Paid: billable ~ $129/month per IP (first IP; included 30M CPU-ms used once)
+Paid: isolate-seconds pinned per IP: 2.5 isolates continuously busy
+Free: request killed at ~10 ms CPU (regex needs ~60 ms at 5 KB) -> attacker mainly burns own requests + daily 100k request quota

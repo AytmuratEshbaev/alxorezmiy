@@ -1,0 +1,19 @@
+total 44
+drwxr-xr-x 10 root root 4096 Dec  8 12:34 .
+drwxr-xr-x 11 root root 4096 Dec  8 12:33 ..
+drwxr-xr-x  3 root root 4096 Dec  8 12:34 .build
+drwxr-xr-x  4 root root 4096 Dec  8 12:34 assets
+drwxr-xr-x  3 root root 4096 Dec  8 12:34 cache
+drwxr-xr-x  2 root root 4096 Dec  8 12:34 cloudflare
+drwxr-xr-x  3 root root 4096 Dec  8 12:34 cloudflare-templates
+drwxr-xr-x  2 root root 4096 Dec  8 12:34 dynamodb-provider
+drwxr-xr-x  4 root root 4096 Dec  8 12:34 middleware
+drwxr-xr-x  3 root root 4096 Dec  8 12:34 server-functions
+-rw-r--r--  1 root root 2278 Dec  8 12:34 worker.js
+58M	.open-next
+.open-next/worker.js
+2278
+745
+.open-next/server-functions/default/handler.mjs
+4215394
+971339

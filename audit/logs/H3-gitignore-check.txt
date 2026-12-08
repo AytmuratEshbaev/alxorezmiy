@@ -1,0 +1,24 @@
+# git check-ignore results (HEAD d48e458)
+audit/STATE.md                     NOT IGNORED
+audit/findings/V1-S.md             NOT IGNORED
+.dev.vars                          .gitignore:36:.dev.vars	.dev.vars
+.dev.vars.production               NOT IGNORED
+.env                               .gitignore:3:.env	.env
+.env.local                         .gitignore:20:.env*.local	.env.local
+.env.production.local              .gitignore:20:.env*.local	.env.production.local
+.env.development                   NOT IGNORED
+backup.sql                         NOT IGNORED
+alxorezmiy-db.sql                  NOT IGNORED
+db.sqlite                          NOT IGNORED
+data.db                            NOT IGNORED
+key.pem                            NOT IGNORED
+.wrangler/state/x                  .gitignore:35:.wrangler/	.wrangler/state/x
+.open-next/x                       .gitignore:34:.open-next/	.open-next/x
+public/sw.js.map                   .gitignore:26:public/sw.js.map	public/sw.js.map
+.claude/settings.local.json        .gitignore:9:.claude/*	.claude/settings.local.json
+secrets.json                       NOT IGNORED
+service-account.json               NOT IGNORED
+.npmrc                             NOT IGNORED
+
+# git status --short (untracked)
+?? audit/

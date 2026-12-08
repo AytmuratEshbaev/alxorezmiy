@@ -1,0 +1,7 @@
+src/app/admin/(panel)/page.tsx
+src/app/admin/(panel)/applications/page.tsx
+src/app/admin/(panel)/messages/page.tsx
+src/app/admin/(panel)/news/page.tsx
+src/app/admin/(panel)/teachers/page.tsx
+src/app/admin/(panel)/faq/page.tsx
+src/lib/admin-api.ts
