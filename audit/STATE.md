@@ -95,4 +95,4 @@ H1 auth e2e (opus) · H2 muhim oqimlar e2e (opus) · H3 secrets/config/headers/g
 
 ## Holat: AUDIT TUGADI (2026-12-08)
 - Hukm: SHARTLI GO. Bloklovchilar: V1C-01, V1S-01, V3S-01, H4-01, H4-03, H11-01 (+ shartli: V3S-02, H3-01/H3b-01).
-- Keyingi qadam: foydalanuvchidan `audit/` ni alohida branchga push qilish ruxsatini so'rash (hali commit/push qilinmagan).
+- Foydalanuvchi ruxsat berdi ("Ha"). `audit/` (109 fayl, gitignore qilingan *.log dalillar `-f` bilan) commit `c44644f` sifatida `origin/ccr-6a95b536-7a5o7i` ga push qilindi. Loyiha kodi o‘zgarmagan.
